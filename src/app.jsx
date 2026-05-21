@@ -21,12 +21,12 @@ function LogoSVG() {
 // Per-category thumbnail crops — trims the empty 32×64 area down to where each
 // item type actually renders, so thumbnails fill the slot instead of floating.
 const THUMB_VIEWBOX = {
-  tops:      '4 18 24 22',
-  outerwear: '4 18 24 30',
-  bottoms:   '6 32 20 30',
-  shoes:     '6 51 20 13',
-  hat:       '4 0 24 12',
-  accessory: '0 0 32 64',
+  tops:      '8 36 48 48',
+  outerwear: '8 36 48 60',
+  bottoms:   '12 64 40 60',
+  shoes:     '12 102 40 26',
+  hat:       '8 0 48 24',
+  accessory: '0 0 64 128',
 };
 
 function BtnIcon({ kind }) {
@@ -146,7 +146,7 @@ function App() {
     const composite =
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">` +
         `<svg x="0" y="0" width="${W}" height="${H}" viewBox="${bgVB}" preserveAspectRatio="xMidYMid slice">${bgInner}</svg>` +
-        `<svg x="${charX}" y="${charY}" width="${charW}" height="${charH}" viewBox="0 0 32 64" preserveAspectRatio="xMidYMid meet">${charInner}</svg>` +
+        `<svg x="${charX}" y="${charY}" width="${charW}" height="${charH}" viewBox="0 0 64 128" preserveAspectRatio="xMidYMid meet">${charInner}</svg>` +
       `</svg>`;
 
     const svgBlob = new Blob([composite], { type: 'image/svg+xml;charset=utf-8' });

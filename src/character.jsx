@@ -245,18 +245,43 @@ function CharacterBack({ tone = 'light', hair = 'black', boxer = 'blueDots' }) {
 
       {/* ===================== HEAD ===================== */}
       {/* Hair — tight crew cut with slight peak; face skin underneath */}
-      {/* face/skull base */}
-      <rect x={20} y={14} width={24} height={24} fill={SK} />
-      <rect x={20} y={14} width={2}  height={24} fill={SH} />
-      <rect x={42} y={14} width={2}  height={24} fill={SH} />
-      {/* lower jaw narrows */}
-      <rect x={22} y={32} width={20} height={4}  fill={SK} />
-      <rect x={22} y={32} width={2}  height={4}  fill={SH} />
-      <rect x={40} y={32} width={2}  height={4}  fill={SH} />
-      <rect x={22} y={34} width={20} height={2}  fill={SH} opacity="0.55" />
-      {/* jaw outline corner */}
-      <rect x={20} y={30} width={2}  height={2}  fill={SH} />
-      <rect x={42} y={30} width={2}  height={2}  fill={SH} />
+      {/* upper face / skull — full width above the jaw line */}
+      <rect x={20} y={14} width={24} height={14} fill={SK} />
+      <rect x={20} y={14} width={2}  height={14} fill={SH} />
+      <rect x={42} y={14} width={2}  height={14} fill={SH} />
+
+      {/* tapered jaw — narrows row-by-row toward chin (kills the square-jaw look) */}
+      <rect x={21} y={28} width={22} height={2}  fill={SK} />
+      <rect x={21} y={28} width={1}  height={2}  fill={SH} />
+      <rect x={42} y={28} width={1}  height={2}  fill={SH} />
+
+      <rect x={22} y={30} width={20} height={2}  fill={SK} />
+      <rect x={22} y={30} width={1}  height={2}  fill={SH} />
+      <rect x={41} y={30} width={1}  height={2}  fill={SH} />
+
+      <rect x={23} y={32} width={18} height={1}  fill={SK} />
+      <rect x={23} y={32} width={1}  height={1}  fill={SH} />
+      <rect x={40} y={32} width={1}  height={1}  fill={SH} />
+
+      <rect x={24} y={33} width={16} height={1}  fill={SK} />
+      <rect x={24} y={33} width={1}  height={1}  fill={SH} />
+      <rect x={39} y={33} width={1}  height={1}  fill={SH} />
+
+      <rect x={25} y={34} width={14} height={1}  fill={SK} />
+      <rect x={25} y={34} width={1}  height={1}  fill={SH} />
+      <rect x={38} y={34} width={1}  height={1}  fill={SH} />
+
+      <rect x={27} y={35} width={10} height={1}  fill={SK} />
+      <rect x={27} y={35} width={1}  height={1}  fill={SH} />
+      <rect x={36} y={35} width={1}  height={1}  fill={SH} />
+
+      <rect x={29} y={36} width={6}  height={1}  fill={SK} />
+      <rect x={30} y={37} width={4}  height={1}  fill={SK} />
+
+      {/* under-jaw shadow (subtle, follows the new tapered shape) */}
+      <rect x={26} y={33} width={12} height={1}  fill={SH} opacity="0.4" />
+      <rect x={27} y={34} width={10} height={1}  fill={SH} opacity="0.45" />
+      <rect x={29} y={36} width={6}  height={1}  fill={SH} opacity="0.35" />
 
       {/* ears */}
       <rect x={18} y={22} width={2}  height={6}  fill={SK} />
@@ -298,25 +323,30 @@ function CharacterBack({ tone = 'light', hair = 'black', boxer = 'blueDots' }) {
       <rect x={28} y={21} width={1}  height={1}  fill={HR} />
       <rect x={35} y={21} width={1}  height={1}  fill={HR} />
 
-      {/* EYES — almond shape */}
-      {/* eye sockets shadow */}
-      <rect x={22} y={22} width={8}  height={1}  fill={SH} opacity="0.6" />
-      <rect x={34} y={22} width={8}  height={1}  fill={SH} opacity="0.6" />
+      {/* EYES — half-lidded / sultry. Eye anatomy drawn full-size first,
+        then a heavy upper eyelid drops over the top row to hood it. */}
       {/* whites */}
       <rect x={23} y={23} width={6}  height={3}  fill={P.eyeWhite} />
       <rect x={35} y={23} width={6}  height={3}  fill={P.eyeWhite} />
-      {/* iris (offset inward — confident gaze) */}
+      {/* iris */}
       <rect x={25} y={23} width={3}  height={3}  fill={'#3a2818'} />
       <rect x={36} y={23} width={3}  height={3}  fill={'#3a2818'} />
-      {/* pupil */}
+      {/* pupil — sits in the bottom half so it stays visible under the lid */}
       <rect x={26} y={24} width={1}  height={2}  fill={P.eye} />
       <rect x={37} y={24} width={1}  height={2}  fill={P.eye} />
-      {/* catchlight */}
-      <rect x={26} y={23} width={1}  height={1}  fill="#ffffff" />
-      <rect x={37} y={23} width={1}  height={1}  fill="#ffffff" />
-      {/* upper lash line */}
-      <rect x={23} y={22} width={6}  height={1}  fill={HR} />
-      <rect x={35} y={22} width={6}  height={1}  fill={HR} />
+      {/* heavy upper eyelid hooding the top of the eye */}
+      <rect x={22} y={22} width={8}  height={2}  fill={SH} />
+      <rect x={34} y={22} width={8}  height={2}  fill={SH} />
+      <rect x={22} y={22} width={8}  height={1}  fill={HR} />
+      <rect x={34} y={22} width={8}  height={1}  fill={HR} />
+      <rect x={23} y={23} width={6}  height={1}  fill={SH} opacity="0.85" />
+      <rect x={35} y={23} width={6}  height={1}  fill={SH} opacity="0.85" />
+      {/* outer lid corners drooping slightly (sultry angle) */}
+      <rect x={28} y={24} width={1}  height={1}  fill={SH} opacity="0.6" />
+      <rect x={40} y={24} width={1}  height={1}  fill={SH} opacity="0.6" />
+      {/* catchlight — lower row only since upper is hooded */}
+      <rect x={27} y={25} width={1}  height={1}  fill="#ffffff" />
+      <rect x={38} y={25} width={1}  height={1}  fill="#ffffff" />
       {/* lower lash hint */}
       <rect x={24} y={26} width={4}  height={1}  fill={SH} opacity="0.7" />
       <rect x={36} y={26} width={4}  height={1}  fill={SH} opacity="0.7" />
@@ -364,52 +394,80 @@ function CharacterArms({ tone = 'light' }) {
   return (
     <g>
       {/* ============== LEFT ARM — akimbo (hand on hip) ==============
-        Path: shoulder (x=14-20) → upper arm slopes outward → elbow
-        tip at x=8 (leftmost) → forearm slopes back inward → hand
-        rests on hip near body. */}
-      {/* shoulder/deltoid */}
-      <rect x={14} y={42} width={6}  height={6}  fill={SK} />
-      <rect x={14} y={42} width={2}  height={6}  fill={SH} />
-      <rect x={18} y={42} width={2}  height={6}  fill={SH} opacity="0.5" />
-      <rect x={14} y={42} width={6}  height={1}  fill={HI} opacity="0.55" />
+        Smooth contour at 1px-per-2row diagonal: shoulder (x=14-20) →
+        upper arm slopes outward → elbow tip at x=8 → forearm slopes
+        back inward → hand on hip. Uniform 6px thickness throughout. */}
 
-      {/* upper arm 1 — slopes outward */}
-      <rect x={12} y={48} width={6}  height={4}  fill={SK} />
-      <rect x={12} y={48} width={2}  height={4}  fill={SH} />
-      <rect x={16} y={48} width={2}  height={4}  fill={SH} opacity="0.45" />
-      <rect x={13} y={48} width={3}  height={3}  fill={HI} opacity="0.5" />
+      {/* shoulder (no shift) */}
+      <rect x={14} y={42} width={6} height={2} fill={SK} />
+      <rect x={14} y={42} width={6} height={1} fill={HI} opacity="0.55" />
+      <rect x={14} y={42} width={1} height={2} fill={SH} />
+      <rect x={19} y={42} width={1} height={2} fill={SH} opacity="0.5" />
 
-      {/* upper arm 2 — bicep belly */}
-      <rect x={10} y={52} width={6}  height={4}  fill={SK} />
-      <rect x={10} y={52} width={2}  height={4}  fill={SH} />
-      <rect x={14} y={52} width={2}  height={4}  fill={SH} opacity="0.45" />
+      {/* upper arm — outward diagonal (1 step per 2 rows) */}
+      <rect x={13} y={44} width={6} height={2} fill={SK} />
+      <rect x={13} y={44} width={1} height={2} fill={SH} />
+      <rect x={18} y={44} width={1} height={2} fill={SH} opacity="0.5" />
 
-      {/* elbow tip — leftmost point */}
-      <rect x={8}  y={56} width={4}  height={4}  fill={SK} />
-      <rect x={8}  y={56} width={2}  height={4}  fill={SH} />
-      <rect x={8}  y={59} width={4}  height={1}  fill={DK} opacity="0.45" />
+      <rect x={12} y={46} width={6} height={2} fill={SK} />
+      <rect x={12} y={46} width={1} height={2} fill={SH} />
+      <rect x={17} y={46} width={1} height={2} fill={SH} opacity="0.5" />
 
-      {/* forearm 1 — slopes back inward */}
-      <rect x={10} y={60} width={6}  height={4}  fill={SK} />
-      <rect x={10} y={60} width={2}  height={4}  fill={SH} />
-      <rect x={14} y={60} width={2}  height={4}  fill={SH} opacity="0.45" />
-      <rect x={11} y={61} width={3}  height={3}  fill={HI} opacity="0.4" />
+      <rect x={11} y={48} width={6} height={2} fill={SK} />
+      <rect x={11} y={48} width={1} height={2} fill={SH} />
+      <rect x={16} y={48} width={1} height={2} fill={SH} opacity="0.5" />
 
-      {/* forearm 2 — into wrist */}
-      <rect x={12} y={64} width={6}  height={3}  fill={SK} />
-      <rect x={12} y={64} width={2}  height={3}  fill={SH} />
-      <rect x={16} y={64} width={2}  height={3}  fill={SH} opacity="0.45" />
+      <rect x={10} y={50} width={6} height={2} fill={SK} />
+      <rect x={10} y={50} width={1} height={2} fill={SH} />
+      <rect x={15} y={50} width={1} height={2} fill={SH} opacity="0.5" />
 
-      {/* hand resting on hip */}
-      <rect x={14} y={66} width={8}  height={6}  fill={SK} />
-      <rect x={14} y={66} width={2}  height={6}  fill={SH} />
-      <rect x={20} y={66} width={2}  height={6}  fill={SH} opacity="0.5" />
-      <rect x={14} y={66} width={8}  height={1}  fill={HI} opacity="0.5" />
-      <rect x={14} y={71} width={8}  height={1}  fill={DK} opacity="0.45" />
-      {/* knuckle hint */}
-      <rect x={16} y={69} width={1}  height={1}  fill={DK} opacity="0.45" />
-      <rect x={18} y={69} width={1}  height={1}  fill={DK} opacity="0.45" />
-      <rect x={20} y={69} width={1}  height={1}  fill={DK} opacity="0.45" />
+      <rect x={9}  y={52} width={6} height={2} fill={SK} />
+      <rect x={9}  y={52} width={1} height={2} fill={SH} />
+      <rect x={14} y={52} width={1} height={2} fill={SH} opacity="0.5" />
+
+      <rect x={8}  y={54} width={6} height={2} fill={SK} />
+      <rect x={8}  y={54} width={1} height={2} fill={SH} />
+      <rect x={13} y={54} width={1} height={2} fill={SH} opacity="0.5" />
+
+      {/* bicep belly highlight */}
+      <rect x={12} y={47} width={3} height={5} fill={HI} opacity="0.45" />
+
+      {/* ELBOW tip (leftmost — no shift for 2 rows) */}
+      <rect x={8}  y={56} width={6} height={2} fill={SK} />
+      <rect x={8}  y={56} width={1} height={2} fill={SH} />
+      <rect x={13} y={56} width={1} height={2} fill={SH} opacity="0.5" />
+      <rect x={8}  y={57} width={6} height={1} fill={DK} opacity="0.35" />
+
+      {/* forearm — inward diagonal back to body */}
+      <rect x={9}  y={58} width={6} height={2} fill={SK} />
+      <rect x={9}  y={58} width={1} height={2} fill={SH} />
+      <rect x={14} y={58} width={1} height={2} fill={SH} opacity="0.5" />
+
+      <rect x={10} y={60} width={6} height={2} fill={SK} />
+      <rect x={10} y={60} width={1} height={2} fill={SH} />
+      <rect x={15} y={60} width={1} height={2} fill={SH} opacity="0.5" />
+
+      <rect x={11} y={62} width={6} height={2} fill={SK} />
+      <rect x={11} y={62} width={1} height={2} fill={SH} />
+      <rect x={16} y={62} width={1} height={2} fill={SH} opacity="0.5" />
+
+      <rect x={12} y={64} width={6} height={2} fill={SK} />
+      <rect x={12} y={64} width={1} height={2} fill={SH} />
+      <rect x={17} y={64} width={1} height={2} fill={SH} opacity="0.5" />
+
+      {/* brachioradialis highlight */}
+      <rect x={11} y={59} width={3} height={5} fill={HI} opacity="0.4" />
+
+      {/* HAND on hip */}
+      <rect x={14} y={66} width={8} height={6} fill={SK} />
+      <rect x={14} y={66} width={8} height={1} fill={HI} opacity="0.5" />
+      <rect x={14} y={66} width={1} height={6} fill={SH} />
+      <rect x={21} y={66} width={1} height={6} fill={SH} opacity="0.5" />
+      <rect x={14} y={71} width={8} height={1} fill={DK} opacity="0.45" />
+      {/* knuckles */}
+      <rect x={16} y={69} width={1} height={1} fill={DK} opacity="0.45" />
+      <rect x={18} y={69} width={1} height={1} fill={DK} opacity="0.45" />
+      <rect x={20} y={69} width={1} height={1} fill={DK} opacity="0.45" />
 
       {/* ============== RIGHT ARM — relaxed at side ============== */}
       {/* shoulder/deltoid */}

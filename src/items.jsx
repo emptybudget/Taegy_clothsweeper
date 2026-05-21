@@ -923,23 +923,23 @@ const Bucket = (b, s) => ({
 const Fedora = (b, s, band) => ({
   over: () => (
     <g>
-      {/* crown */}
-      <rect x={11} y={3} width={10} height={5} fill={b} />
-      <rect x={11} y={3} width={1}  height={5} fill={s} />
-      <rect x={20} y={3} width={1}  height={5} fill={s} />
+      {/* crown — full head width */}
+      <rect x={9}  y={3} width={14} height={5} fill={b} />
+      <rect x={9}  y={3} width={1}  height={5} fill={s} />
+      <rect x={22} y={3} width={1}  height={5} fill={s} />
       {/* center crown pinch */}
       <rect x={15} y={3} width={2} height={4} fill={s} opacity="0.6" />
-      <rect x={12} y={3} width={2} height={1} fill="#fff" opacity="0.15" />
-      <rect x={18} y={3} width={2} height={1} fill="#fff" opacity="0.15" />
+      <rect x={10} y={3} width={3} height={1} fill="#fff" opacity="0.15" />
+      <rect x={19} y={3} width={3} height={1} fill="#fff" opacity="0.15" />
       {/* hat band */}
-      <rect x={11} y={7} width={10} height={1} fill={band} />
-      {/* narrow elegant brim, edges curve up slightly */}
-      <rect x={9}  y={8} width={14} height={1} fill={b} />
-      <rect x={8}  y={9} width={16} height={1} fill={b} />
-      <rect x={8}  y={9} width={16} height={1} fill={s} opacity="0.4" />
+      <rect x={9}  y={7} width={14} height={1} fill={band} />
+      {/* brim — slightly wider than crown */}
+      <rect x={8}  y={8} width={16} height={1} fill={b} />
+      <rect x={7}  y={9} width={18} height={1} fill={b} />
+      <rect x={7}  y={9} width={18} height={1} fill={s} opacity="0.4" />
       {/* edge curl-up */}
-      <rect x={7}  y={8} width={1} height={1} fill={b} />
-      <rect x={24} y={8} width={1} height={1} fill={b} />
+      <rect x={6}  y={8} width={1} height={1} fill={b} />
+      <rect x={25} y={8} width={1} height={1} fill={b} />
     </g>
   ),
 });
@@ -955,16 +955,16 @@ const Cowboy = (b, s, band = '#1a0e08') => ({
       <rect x={25} y={7} width={2} height={2} fill={b} />
       <rect x={5}  y={7} width={1} height={2} fill={s} />
       <rect x={26} y={7} width={1} height={2} fill={s} />
-      {/* tall crown */}
-      <rect x={11} y={3} width={10} height={5} fill={b} />
-      <rect x={11} y={3} width={1}  height={5} fill={s} />
-      <rect x={20} y={3} width={1}  height={5} fill={s} />
+      {/* tall crown — full head width */}
+      <rect x={9}  y={3} width={14} height={5} fill={b} />
+      <rect x={9}  y={3} width={1}  height={5} fill={s} />
+      <rect x={22} y={3} width={1}  height={5} fill={s} />
       {/* pinched cattleman crease */}
-      <rect x={14} y={3} width={1} height={4} fill={s} />
-      <rect x={17} y={3} width={1} height={4} fill={s} />
+      <rect x={13} y={3} width={1} height={4} fill={s} />
+      <rect x={18} y={3} width={1} height={4} fill={s} />
       <rect x={15} y={3} width={2} height={1} fill={s} />
       {/* hat band */}
-      <rect x={11} y={7} width={10} height={1} fill={band} />
+      <rect x={9}  y={7} width={14} height={1} fill={band} />
       <rect x={15} y={7} width={2} height={1} fill="#c8a020" />
       {/* brim top highlight */}
       <rect x={8}  y={8} width={16} height={1} fill="#fff" opacity="0.08" />

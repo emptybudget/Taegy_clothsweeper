@@ -365,12 +365,11 @@ svg.pixel {
 .item-slot .item-thumb-svg {
   position: absolute;
   top: 4px;
+  left: 4px;
+  right: 4px;
   bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  height: calc(100% - 22px);
   width: auto;
-  max-width: calc(100% - 8px);
+  height: auto;
   pointer-events: none;
   image-rendering: pixelated;
   shape-rendering: crispEdges;

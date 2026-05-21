@@ -18,6 +18,17 @@ function LogoSVG() {
   );
 }
 
+// Per-category thumbnail crops — trims the empty 32×64 area down to where each
+// item type actually renders, so thumbnails fill the slot instead of floating.
+const THUMB_VIEWBOX = {
+  tops:      '4 18 24 22',
+  outerwear: '4 18 24 30',
+  bottoms:   '6 32 20 30',
+  shoes:     '6 51 20 13',
+  hat:       '4 0 24 12',
+  accessory: '0 0 32 64',
+};
+
 function BtnIcon({ kind }) {
   const common = { width: 14, height: 14, viewBox: '0 0 14 14', className: 'pixel ico' };
   if (kind === 'dice') return (
@@ -106,17 +117,17 @@ function App() {
   };
 
   // ---------- screenshot ----------
+  // Mobile-safe: pure nested SVG (no foreignObject — iOS Safari taints canvas on it),
+  // PNG via toBlob, and an open-in-new-tab fallback for iOS where <a download> is ignored.
   const screenshot = () => {
     if (!stageRef.current) return;
-    // Capture: serialize the stage as an SVG composite, render to canvas, download
     const stageEl = stageRef.current.querySelector('.stage-canvas');
     if (!stageEl) return;
 
     const rect = stageEl.getBoundingClientRect();
-    const W = Math.round(rect.width);
-    const H = Math.round(rect.height);
+    const W = Math.max(1, Math.round(rect.width));
+    const H = Math.max(1, Math.round(rect.height));
 
-    // Find scene SVG and character SVG
     const bgSvg = stageEl.querySelector('.stage-bg svg');
     const charSvg = stageEl.querySelector('.character-stand svg');
     if (!bgSvg || !charSvg) return;
@@ -127,63 +138,72 @@ function App() {
     const charW = charRect.width;
     const charH = charRect.height;
 
-    const ser = new XMLSerializer();
-    const bgStr = ser.serializeToString(bgSvg);
-    const charStr = ser.serializeToString(charSvg);
+    const bgVB = bgSvg.getAttribute('viewBox') || `0 0 ${W} ${H}`;
+    const bgInner = bgSvg.innerHTML;
+    const charInner = charSvg.innerHTML;
 
-    const composite = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">
-        <foreignObject x="0" y="0" width="${W}" height="${H}">
-          <div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;height:${H}px;">${bgStr}</div>
-        </foreignObject>
-        <g transform="translate(${charX}, ${charY})">
-          <svg width="${charW}" height="${charH}" viewBox="0 0 32 64" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges">
-            ${ser.serializeToString(charSvg).match(/<svg[^>]*>([\s\S]*)<\/svg>/)?.[1] || ''}
-          </svg>
-        </g>
-      </svg>
-    `;
+    // Match on-screen scene behaviour (xMidYMid slice). Character uses meet.
+    const composite =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">` +
+        `<svg x="0" y="0" width="${W}" height="${H}" viewBox="${bgVB}" preserveAspectRatio="xMidYMid slice">${bgInner}</svg>` +
+        `<svg x="${charX}" y="${charY}" width="${charW}" height="${charH}" viewBox="0 0 32 64" preserveAspectRatio="xMidYMid meet">${charInner}</svg>` +
+      `</svg>`;
 
-    // Fallback: just download character SVG sized large
-    const charOnly = `<svg xmlns="http://www.w3.org/2000/svg" width="384" height="768" viewBox="0 0 32 64" shape-rendering="crispEdges" style="image-rendering:pixelated">
-      <rect width="32" height="64" fill="${bgFillFor(scene)}"/>
-      ${ser.serializeToString(charSvg).match(/<svg[^>]*>([\s\S]*)<\/svg>/)?.[1] || ''}
-    </svg>`;
-
-    const img = new Image();
     const svgBlob = new Blob([composite], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(svgBlob);
+    const img = new Image();
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    const finalize = (pngUrl) => {
+      const filename = `taegy-${Date.now()}.png`;
+      if (isIOS) {
+        // iOS Safari ignores <a download>. Open the PNG in a new tab so the user can
+        // long-press → "사진에 추가" / "이미지 저장".
+        const win = window.open(pngUrl, '_blank');
+        if (!win) {
+          // Popup blocked — navigate current tab as last resort.
+          window.location.href = pngUrl;
+        }
+        flash('스크린샷! 길게 눌러 저장');
+      } else {
+        const a = document.createElement('a');
+        a.download = filename;
+        a.href = pngUrl;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        flash('스크린샷 저장!');
+      }
+      setTimeout(() => URL.revokeObjectURL(pngUrl), 10000);
+    };
+
     img.onload = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingEnabled = false;
+      ctx.scale(dpr, dpr);
       ctx.drawImage(img, 0, 0, W, H);
       URL.revokeObjectURL(url);
-      const a = document.createElement('a');
-      a.download = `taegy-${Date.now()}.png`;
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-      flash('스크린샷 저장!');
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (!blob) { flash('스크린샷 실패'); return; }
+          finalize(URL.createObjectURL(blob));
+        }, 'image/png');
+      } else {
+        finalize(canvas.toDataURL('image/png'));
+      }
     };
     img.onerror = () => {
-      // fallback — download SVG directly
-      const a = document.createElement('a');
-      a.download = `taegy-${Date.now()}.svg`;
-      a.href = URL.createObjectURL(new Blob([charOnly], { type: 'image/svg+xml' }));
-      a.click();
-      flash('스크린샷 저장 (SVG)');
+      URL.revokeObjectURL(url);
+      flash('스크린샷 실패');
     };
     img.src = url;
   };
-
-  function bgFillFor(s) {
-    return ({
-      bedroom: '#f0d8a8', studio: '#f0e0c8', concert: '#0a0612',
-      beach: '#fde0b0', park: '#9cd4e8', runway: '#1a1018', city: '#2a2a5a',
-    })[s] || '#000';
-  }
 
   // ---------- DnD ----------
   const onItemDragStart = (cat, id) => (e) => {
@@ -340,7 +360,7 @@ function App() {
                   >
                     <svg
                       className="pixel item-thumb-svg"
-                      viewBox="0 0 32 64"
+                      viewBox={THUMB_VIEWBOX[activeCat] || '0 0 32 64'}
                       preserveAspectRatio="xMidYMid meet"
                       style={{ shapeRendering: 'crispEdges' }}
                     >

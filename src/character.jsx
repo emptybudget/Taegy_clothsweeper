@@ -96,11 +96,7 @@ function CharacterBack({ tone = 'light', hair = 'black', boxer = 'blueDots' }) {
       <rect x={39} y={106} width={1}  height={12} fill={SH} opacity="0.4" />
       <rect x={34} y={118} width={10} height={2}  fill={SH} />
 
-      {/* inner thighs — fill inseam so pants can cover it cleanly */}
-      <rect x={30} y={86}  width={4}  height={32} fill={SK} />
-      <rect x={30} y={86}  width={4}  height={1}  fill={SH} />
-      <rect x={30} y={86}  width={1}  height={32} fill={SH} opacity="0.6" />
-      <rect x={33} y={86}  width={1}  height={32} fill={SH} opacity="0.6" />
+      {/* (no inseam fill — pants fill their own inseam strip) */}
 
       {/* ===================== BOXERS ===================== */}
       <rect x={16} y={66} width={32} height={22} fill={B.base} />
@@ -314,40 +310,37 @@ function CharacterBack({ tone = 'light', hair = 'black', boxer = 'blueDots' }) {
       {/* forehead highlight */}
       <rect x={26} y={17} width={12} height={1}  fill={HI} opacity="0.5" />
 
-      {/* EYEBROWS — bold masculine */}
-      <rect x={23} y={20} width={6}  height={2}  fill={HR} />
-      <rect x={35} y={20} width={6}  height={2}  fill={HR} />
-      <rect x={24} y={19} width={4}  height={1}  fill={HD} opacity="0.7" />
-      <rect x={36} y={19} width={4}  height={1}  fill={HD} opacity="0.7" />
+      {/* EYEBROWS — thinner / softer */}
+      <rect x={23} y={20} width={6}  height={1}  fill={HR} />
+      <rect x={35} y={20} width={6}  height={1}  fill={HR} />
+      <rect x={24} y={21} width={4}  height={1}  fill={HR} opacity="0.55" />
+      <rect x={36} y={21} width={4}  height={1}  fill={HR} opacity="0.55" />
       {/* slight outward taper */}
-      <rect x={28} y={21} width={1}  height={1}  fill={HR} />
-      <rect x={35} y={21} width={1}  height={1}  fill={HR} />
+      <rect x={28} y={20} width={1}  height={1}  fill={HR} opacity="0.7" />
+      <rect x={35} y={20} width={1}  height={1}  fill={HR} opacity="0.7" />
 
-      {/* EYES — half-lidded / sultry. Eye anatomy drawn full-size first,
-        then a heavy upper eyelid drops over the top row to hood it. */}
+      {/* EYES — half-lidded / sultry, with a small iris peeking out
+        from under a heavy hooded lid (퇴폐미). */}
       {/* whites */}
       <rect x={23} y={23} width={6}  height={3}  fill={P.eyeWhite} />
       <rect x={35} y={23} width={6}  height={3}  fill={P.eyeWhite} />
-      {/* iris */}
-      <rect x={25} y={23} width={3}  height={3}  fill={'#3a2818'} />
-      <rect x={36} y={23} width={3}  height={3}  fill={'#3a2818'} />
-      {/* pupil — sits in the bottom half so it stays visible under the lid */}
-      <rect x={26} y={24} width={1}  height={2}  fill={P.eye} />
-      <rect x={37} y={24} width={1}  height={2}  fill={P.eye} />
-      {/* heavy upper eyelid hooding the top of the eye */}
+      {/* tiny iris — only 2×1 visible under the lid */}
+      <rect x={26} y={25} width={2}  height={1}  fill={'#3a2818'} />
+      <rect x={37} y={25} width={2}  height={1}  fill={'#3a2818'} />
+      {/* pupil — single pixel */}
+      <rect x={26} y={25} width={1}  height={1}  fill={P.eye} />
+      <rect x={37} y={25} width={1}  height={1}  fill={P.eye} />
+      {/* heavy hooded upper lid covering ~2/3 of the eye */}
       <rect x={22} y={22} width={8}  height={2}  fill={SH} />
       <rect x={34} y={22} width={8}  height={2}  fill={SH} />
       <rect x={22} y={22} width={8}  height={1}  fill={HR} />
       <rect x={34} y={22} width={8}  height={1}  fill={HR} />
-      <rect x={23} y={23} width={6}  height={1}  fill={SH} opacity="0.85" />
-      <rect x={35} y={23} width={6}  height={1}  fill={SH} opacity="0.85" />
-      {/* outer lid corners drooping slightly (sultry angle) */}
-      <rect x={28} y={24} width={1}  height={1}  fill={SH} opacity="0.6" />
-      <rect x={40} y={24} width={1}  height={1}  fill={SH} opacity="0.6" />
-      {/* catchlight — lower row only since upper is hooded */}
-      <rect x={27} y={25} width={1}  height={1}  fill="#ffffff" />
-      <rect x={38} y={25} width={1}  height={1}  fill="#ffffff" />
-      {/* lower lash hint */}
+      <rect x={23} y={24} width={6}  height={1}  fill={SH} opacity="0.85" />
+      <rect x={35} y={24} width={6}  height={1}  fill={SH} opacity="0.85" />
+      {/* outer-corner droop — sultry tilt */}
+      <rect x={28} y={25} width={1}  height={1}  fill={SH} opacity="0.65" />
+      <rect x={40} y={25} width={1}  height={1}  fill={SH} opacity="0.65" />
+      {/* lower lash */}
       <rect x={24} y={26} width={4}  height={1}  fill={SH} opacity="0.7" />
       <rect x={36} y={26} width={4}  height={1}  fill={SH} opacity="0.7" />
 
